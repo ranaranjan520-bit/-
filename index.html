@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bestie Pixel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+    :root {
+      --ink: #17152d;
+      --pink: #ff86ad;
+      --hot-pink: #ef4f91;
+      --cream: #fff8ec;
+      --lavender: #b9afff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "VT323", monospace;
+      background:
+        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px),
+        #d9d0ff;
+      background-size: 18px 18px;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .45;
+      background:
+        radial-gradient(circle at 8% 18%, white 0 3px, transparent 4px),
+        radial-gradient(circle at 18% 72%, white 0 2px, transparent 3px),
+        radial-gradient(circle at 79% 14%, white 0 3px, transparent 4px),
+        radial-gradient(circle at 91% 68%, white 0 2px, transparent 3px),
+        radial-gradient(circle at 52% 88%, white 0 2px, transparent 3px);
+      animation: twinkle 2.4s steps(2) infinite;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(1040px, calc(100% - 34px));
+      min-height: 100vh;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      align-items: center;
+      gap: clamp(26px, 6vw, 72px);
+      padding: 42px 0;
+    }
+
+    .copy {
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 18px;
+      padding: 8px 12px 7px;
+      border: 3px solid var(--ink);
+      background: var(--cream);
+      box-shadow: 5px 5px 0 var(--ink);
+      font-family: "Press Start 2P", monospace;
+      font-size: 10px;
+      line-height: 1;
+      transform: rotate(-2deg);
+    }
+
+    h1 {
+      max-width: 520px;
+      margin: 0;
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1.18;
+      letter-spacing: -5px;
+      text-shadow: 5px 5px 0 #fff, 9px 9px 0 var(--pink);
+    }
+
+    h1 span {
+      display: block;
+      color: var(--hot-pink);
+      -webkit-text-stroke: 1px var(--ink);
+    }
+
+    .note {
+      max-width: 430px;
+      margin: 24px 0 26px;
+      font-size: clamp(23px, 2.5vw, 31px);
+      line-height: 1.05;
+    }
+
+    .note strong { color: var(--hot-pink); }
+
+    .pixel-button {
+      appearance: none;
+      border: 4px solid var(--ink);
+      border-radius: 0;
+      padding: 13px 18px 11px;
+      color: var(--cream);
+      background: var(--hot-pink);
+      box-shadow: 7px 7px 0 var(--ink);
+      font-family: "Press Start 2P", monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: transform .12s steps(2), box-shadow .12s steps(2);
+    }
+
+    .pixel-button:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .pixel-button:active {
+      transform: translate(7px, 7px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .intro {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .intro-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 38px;
+      padding: 44px 24px;
+    }
+
+    .intro-greeting {
+      margin: 0;
+      color: var(--hot-pink);
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(16px, 4vw, 23px);
+      line-height: 1.6;
+      text-align: center;
+      text-shadow: 3px 3px 0 var(--cream), 6px 6px 0 var(--ink);
+      animation: greetingBounce 2s steps(4) infinite;
+    }
+
+    .intro-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .intro-hearts span {
+      position: absolute;
+      color: var(--hot-pink);
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(16px, 4vw, 24px);
+      -webkit-text-stroke: 1px var(--ink);
+      text-shadow: 3px 3px 0 var(--cream);
+      animation: loveFloat 1.8s steps(5) infinite;
+    }
+
+    .intro-hearts span:nth-child(1) { left: 7%; top: 24%; }
+    .intro-hearts span:nth-child(2) { right: 7%; top: 30%; animation-delay: -.4s; }
+    .intro-hearts span:nth-child(3) { left: 19%; bottom: 10%; animation-delay: -.8s; }
+    .intro-hearts span:nth-child(4) { right: 19%; bottom: 8%; animation-delay: -1.2s; }
+    .intro-hearts span:nth-child(5) { left: 48%; top: 0; animation-delay: -.6s; }
+
+    .intro-button {
+      appearance: none;
+      border: 5px solid var(--ink);
+      border-radius: 0;
+      padding: 20px 24px 17px;
+      color: var(--cream);
+      background: var(--hot-pink);
+      box-shadow: 9px 9px 0 var(--ink);
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(14px, 4vw, 22px);
+      cursor: pointer;
+      animation: heartPop 1.8s steps(5) infinite;
+    }
+
+    .intro-button:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .intro-button:active {
+      transform: translate(7px, 7px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .bestie-page {
+      position: fixed;
+      z-index: 9;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 24px;
+    }
+
+    body.note-open:not(.entered) .bestie-page {
+      display: grid;
+      animation: pageReveal .45s steps(5) both;
+    }
+
+    .letter-card {
+      position: relative;
+      width: min(590px, 100%);
+      max-height: calc(100vh - 48px);
+      overflow: auto;
+      padding: clamp(26px, 6vw, 48px);
+      border: 5px solid var(--ink);
+      background: var(--cream);
+      box-shadow: 10px 10px 0 var(--ink), 16px 16px 0 var(--hot-pink);
+      text-align: center;
+    }
+
+    .letter-card::before,
+    .letter-card::after {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: var(--lavender);
+      content: "";
+    }
+
+    .letter-card::before { top: 10px; left: 10px; }
+    .letter-card::after { right: 10px; bottom: 10px; }
+
+    .letter-sticker {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      color: var(--hot-pink);
+      font-size: 25px;
+      animation: heartPop 1.8s steps(5) infinite;
+    }
+
+    .letter-tag {
+      margin: 0 0 18px;
+      color: var(--hot-pink);
+      font-family: "Press Start 2P", monospace;
+      font-size: 9px;
+      line-height: 1.8;
+    }
+
+    .letter-title {
+      margin: 0 0 22px;
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(17px, 4vw, 25px);
+      line-height: 1.6;
+      text-shadow: 3px 3px 0 var(--pink);
+    }
+
+    .letter-copy {
+      margin: 0 auto;
+      max-width: 470px;
+      font-size: clamp(21px, 4vw, 27px);
+      line-height: 1.18;
+    }
+
+    .letter-copy p { margin: 0 0 15px; }
+    .letter-copy strong { color: var(--hot-pink); }
+
+    .letter-signoff {
+      margin: 22px 0 26px;
+      color: var(--hot-pink);
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(10px, 2.5vw, 13px);
+      line-height: 1.8;
+    }
+
+    .friendship-game {
+      margin: 0 auto 24px;
+      max-width: 390px;
+      border: 3px dashed var(--lavender);
+      padding: 14px;
+      background: rgba(255,255,255,.55);
+      box-shadow: 4px 4px 0 rgba(23,21,45,.12);
+    }
+
+    .game-title {
+      margin: 0 0 10px;
+      font-family: "Press Start 2P", monospace;
+      font-size: 9px;
+    }
+
+    .power-track {
+      height: 20px;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      padding: 2px;
+      background: #e7deed;
+    }
+
+    .power-fill {
+      width: 0;
+      height: 100%;
+      background: repeating-linear-gradient(90deg, var(--hot-pink) 0 12px, var(--pink) 12px 16px);
+      transition: width .25s steps(5);
+    }
+
+    .power-status {
+      min-height: 24px;
+      margin: 8px 0 10px;
+      color: var(--hot-pink);
+      font-size: 21px;
+    }
+
+    .power-button {
+      padding: 10px 12px 8px;
+      font-size: 8px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .power-button:disabled {
+      color: var(--ink);
+      background: var(--lavender);
+      cursor: default;
+      transform: none;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .surprise-area {
+      max-width: 390px;
+      margin: 0 auto 22px;
+    }
+
+    .surprise-button {
+      padding: 10px 12px 8px;
+      font-size: 8px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .secret-note {
+      margin: 14px 0 0;
+      border: 3px dotted var(--hot-pink);
+      padding: 12px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 23px;
+      line-height: 1.15;
+    }
+
+    .gift-button { font-size: 9px; }
+
+    body:not(.entered) main { visibility: hidden; }
+    body.entered main { animation: pageReveal .45s steps(5) both; }
+
+    .photo-stage {
+      position: relative;
+      min-width: 0;
+      transform: rotate(2deg);
+    }
+
+    .photo-card {
+      position: relative;
+      padding: clamp(12px, 2vw, 18px);
+      border: 5px solid var(--ink);
+      background: var(--cream);
+      box-shadow: 14px 14px 0 var(--ink), 20px 20px 0 var(--hot-pink);
+      image-rendering: pixelated;
+    }
+
+    .photo-card::before,
+    .photo-card::after {
+      content: "";
+      position: absolute;
+      z-index: 4;
+      width: 15px;
+      height: 15px;
+      background: var(--lavender);
+    }
+
+    .photo-card::before { left: -10px; top: 36px; box-shadow: 0 34px 0 var(--lavender), 0 68px 0 var(--lavender); }
+    .photo-card::after { right: -10px; bottom: 70px; box-shadow: 0 34px 0 var(--lavender), 0 68px 0 var(--lavender); }
+
+    .photo-wrap {
+      position: relative;
+      height: min(570px, 68vh);
+      overflow: hidden;
+      border: 4px solid var(--ink);
+      background: #9c96cf;
+    }
+
+    .photo-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(0deg, rgba(20, 17, 45,.13) 0 2px, transparent 2px 5px),
+        linear-gradient(90deg, transparent 50%, rgba(255,134,173,.12) 50%);
+      background-size: 100% 5px, 8px 100%;
+      mix-blend-mode: multiply;
+    }
+
+    .nameplate {
+      position: absolute;
+      z-index: 5;
+      left: 22px;
+      bottom: 22px;
+      min-width: 180px;
+      border: 3px solid var(--ink);
+      padding: 10px 12px 8px;
+      background: var(--cream);
+      box-shadow: 5px 5px 0 var(--ink);
+      font-family: "Press Start 2P", monospace;
+      font-size: 10px;
+      text-align: center;
+      transform: rotate(-2deg);
+    }
+
+    .bow {
+      position: absolute;
+      z-index: 6;
+      right: -26px;
+      top: -38px;
+      width: 94px;
+      height: 74px;
+      filter: drop-shadow(5px 6px 0 rgba(23,21,45,.95));
+      animation: float 2.2s ease-in-out infinite;
+    }
+
+    .bow span {
+      position: absolute;
+      width: 44px;
+      height: 38px;
+      top: 10px;
+      background: var(--pink);
+      border: 4px solid var(--ink);
+    }
+
+    .bow span:first-child {
+      left: 0;
+      transform: skewY(-8deg) rotate(-12deg);
+      clip-path: polygon(0 10%, 78% 0, 100% 50%, 78% 100%, 0 90%);
+    }
+
+    .bow span:nth-child(2) {
+      right: 0;
+      transform: skewY(8deg) rotate(12deg);
+      clip-path: polygon(22% 0, 100% 10%, 100% 90%, 22% 100%, 0 50%);
+    }
+
+    .bow i {
+      position: absolute;
+      z-index: 2;
+      left: 37px;
+      top: 20px;
+      width: 22px;
+      height: 22px;
+      border: 4px solid var(--ink);
+      background: var(--hot-pink);
+    }
+
+    .heart {
+      position: absolute;
+      z-index: 7;
+      font-family: "Press Start 2P", monospace;
+      color: var(--hot-pink);
+      -webkit-text-stroke: 2px var(--ink);
+      text-shadow: 3px 3px 0 var(--cream);
+      animation: heartPop 2s steps(5) infinite;
+    }
+
+    .heart.one { right: -50px; bottom: 80px; font-size: 34px; }
+    .heart.two { left: -38px; top: 84px; font-size: 24px; animation-delay: -.7s; }
+    .heart.three { right: 18px; bottom: -42px; font-size: 20px; animation-delay: -1.2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    @keyframes heartPop {
+      0%, 100% { transform: scale(.8) rotate(-5deg); }
+      50% { transform: scale(1.12) rotate(5deg); }
+    }
+
+    @keyframes twinkle {
+      50% { opacity: .75; }
+    }
+
+    @keyframes greetingBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes loveFloat {
+      0%, 100% { transform: translateY(0) scale(.8) rotate(-8deg); }
+      50% { transform: translateY(-12px) scale(1.15) rotate(8deg); }
+    }
+
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 760px) {
+      main {
+        grid-template-columns: 1fr;
+        width: min(520px, calc(100% - 38px));
+        padding: 28px 0 52px;
+        gap: 34px;
+      }
+
+      .copy { text-align: center; }
+      h1 { margin-inline: auto; font-size: clamp(36px, 11vw, 58px); letter-spacing: -4px; }
+      .note { margin-inline: auto; }
+      .photo-stage { width: calc(100% - 12px); margin-inline: auto; }
+      .photo-wrap { height: min(520px, 58vh); }
+      .bow { right: -20px; top: -28px; transform: scale(.82); }
+      .heart.one { right: -28px; }
+    }
+
+    @media (max-width: 520px) {
+      main {
+        width: calc(100% - 28px);
+        padding: 22px 0 42px;
+        gap: 30px;
+      }
+
+      .intro-content {
+        gap: 30px;
+        padding: 38px 24px;
+      }
+
+      .intro-greeting { font-size: clamp(14px, 5vw, 20px); }
+      .intro-button {
+        border-width: 4px;
+        padding: 17px 19px 14px;
+        font-size: clamp(12px, 4vw, 16px);
+      }
+
+      .bestie-page {
+        place-items: start center;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: max(14px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+      }
+
+      body.note-open:not(.entered) .bestie-page { display: grid; }
+
+      .letter-card {
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+        align-self: start;
+        margin: 0 auto;
+        padding: 28px 18px 22px;
+        border-width: 4px;
+        box-shadow: 7px 7px 0 var(--ink), 11px 11px 0 var(--hot-pink);
+      }
+
+      .letter-sticker { top: 13px; right: 14px; font-size: 21px; }
+      .letter-tag { max-width: 82%; font-size: 8px; }
+      .letter-title { margin-bottom: 18px; font-size: clamp(16px, 5vw, 22px); }
+      .letter-copy { font-size: 21px; line-height: 1.2; }
+      .letter-copy p { margin-bottom: 12px; }
+      .letter-signoff { margin: 16px 0 20px; font-size: 9px; }
+      .friendship-game { margin-bottom: 18px; padding: 10px; }
+      .game-title { font-size: 8px; }
+      .power-status { font-size: 19px; }
+      .surprise-area { margin-bottom: 18px; }
+      .secret-note { font-size: 21px; }
+
+      .power-button,
+      .surprise-button,
+      .gift-button {
+        width: 100%;
+        min-height: 44px;
+        padding: 11px 9px 9px;
+        line-height: 1.6;
+      }
+
+      .photo-card {
+        padding: 10px;
+        border-width: 4px;
+        box-shadow: 9px 9px 0 var(--ink), 13px 13px 0 var(--hot-pink);
+      }
+
+      .photo-wrap {
+        height: min(440px, 54vh);
+        height: min(440px, 54svh);
+        border-width: 3px;
+      }
+      .nameplate { left: 12px; bottom: 12px; min-width: 150px; font-size: 8px; }
+      .bow { right: -18px; top: -25px; transform: scale(.72); }
+      .heart.one { right: -22px; bottom: 68px; font-size: 27px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="intro" id="intro">
+    <div class="intro-content">
+      <p class="intro-greeting">Helloo Bebuu!</p>
+      <div class="intro-hearts" aria-hidden="true">
+        <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+      </div>
+      <button class="intro-button" id="introButton" type="button">CLICK HERE</button>
+    </div>
+  </div>
+  <section class="bestie-page" id="bestiePage" aria-labelledby="letterTitle" aria-hidden="true" inert>
+    <article class="letter-card">
+      <span class="letter-sticker" aria-hidden="true">♥</span>
+      <p class="letter-tag">A LITTLE PIXEL NOTE</p>
+      <h1 class="letter-title" id="letterTitle">For my bestie!</h1>
+      <div class="letter-copy">
+        <p>You're the person who makes my ordinary days feel a little more <strong>magical</strong>.</p>
+        <p>Thank you for every laugh, every secret, and every time you remind me I've got this.</p>
+        <p>No matter how many levels life throws at us, you're my <strong>favorite teammate</strong>.</p>
+      </div>
+      <p class="letter-signoff">Love you lots, today and always! ♡</p>
+      <div class="friendship-game">
+        <p class="game-title">BESTIE POWER</p>
+        <div class="power-track" id="powerTrack" role="progressbar" aria-label="Friendship power" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <div class="power-fill" id="powerFill"></div>
+        </div>
+        <p class="power-status" id="powerStatus" aria-live="polite">0 / 5 hearts — tap to send love!</p>
+        <button class="pixel-button power-button" id="sendLoveButton" type="button">SEND A HEART ♥</button>
+      </div>
+      <div class="surprise-area">
+        <button class="pixel-button surprise-button" id="surpriseButton" type="button">REVEAL A SECRET NOTE ✨</button>
+        <p class="secret-note" id="secretNote" aria-live="polite" hidden></p>
+      </div>
+      <button class="pixel-button gift-button" id="openGiftButton" type="button">OPEN YOUR GIFT</button>
+    </article>
+  </section>
+  <main aria-hidden="true" inert>
+    <section class="copy" aria-labelledby="title">
+      <p class="eyebrow">PLAYER TWO</p>
+      <h1 id="title">BESTIE <span>MODE!</span></h1>
+      <p class="note">
+        Your daily dose of <strong>chaos</strong>, cute selfies &amp; unskippable memories.
+      </p>
+      <button class="pixel-button" id="sparkleButton" type="button">MORE CUTIE</button>
+    </section>
+
+    <section class="photo-stage" aria-label="Pixel art bestie photo">
+      <div class="bow" aria-hidden="true"><span></span><span></span><i></i></div>
+      <div class="heart one" aria-hidden="true">♥</div>
+      <div class="heart two" aria-hidden="true">♥</div>
+      <div class="heart three" aria-hidden="true">♥</div>
+      <div class="photo-card">
+        <div class="photo-wrap">
+          <canvas id="pixelPhoto" role="img" aria-label="A cute black and white bestie portrait"></canvas>
+          <div class="nameplate">LOADING LOVE...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const button = document.getElementById("sparkleButton");
+    const introButton = document.getElementById("introButton");
+    const intro = document.getElementById("intro");
+    const bestiePage = document.getElementById("bestiePage");
+    const openGiftButton = document.getElementById("openGiftButton");
+    const sendLoveButton = document.getElementById("sendLoveButton");
+    const powerFill = document.getElementById("powerFill");
+    const powerTrack = document.getElementById("powerTrack");
+    const powerStatus = document.getElementById("powerStatus");
+    const surpriseButton = document.getElementById("surpriseButton");
+    const secretNote = document.getElementById("secretNote");
+    const main = document.querySelector("main");
+    const nameplate = document.querySelector(".nameplate");
+    const canvas = document.getElementById("pixelPhoto");
+    const context = canvas.getContext("2d", { alpha: false });
+    const photo = new Image();
+    const messages = ["CUTIE LOADED!", "BESTIE 4EVER", "SUPER CUTE", "LOVE +99"];
+    let index = 0;
+    let pixels = null;
+    let pixelWidth = 0;
+    let pixelHeight = 0;
+    let lastFrame = 0;
+    let sparkleUntil = 0;
+    let loveHearts = 0;
+    let surpriseIndex = 0;
+    const secretNotes = [
+      "Your laugh could fix any boss level. ♥",
+      "Even boring side quests are fun with you.",
+      "You make people feel safe just by being you.",
+      "You're proof the best things come in bestie form!"
+    ];
+    const palette = [
+      [23, 21, 45],
+      [54, 48, 65],
+      [84, 78, 96],
+      [116, 108, 126],
+      [151, 141, 156],
+      [188, 174, 187],
+      [220, 207, 211],
+      [255, 248, 236]
+    ];
+
+    function preparePixels() {
+      const bounds = canvas.getBoundingClientRect();
+      if (!bounds.width || !bounds.height || !photo.complete || !photo.naturalWidth) return;
+
+      pixelWidth = Math.max(1, Math.round(bounds.width / 4));
+      pixelHeight = Math.max(1, Math.round(bounds.height / 4));
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+
+      const imageAspect = photo.naturalWidth / photo.naturalHeight;
+      const viewAspect = pixelWidth / pixelHeight;
+      let sourceX = 0;
+      let sourceY = 0;
+      let sourceWidth = photo.naturalWidth;
+      let sourceHeight = photo.naturalHeight;
+
+      if (imageAspect > viewAspect) {
+        sourceWidth = photo.naturalHeight * viewAspect;
+        sourceX = (photo.naturalWidth - sourceWidth) / 2;
+      } else {
+        sourceHeight = photo.naturalWidth / viewAspect;
+        sourceY = (photo.naturalHeight - sourceHeight) * 0.34;
+      }
+
+      const buffer = document.createElement("canvas");
+      buffer.width = pixelWidth;
+      buffer.height = pixelHeight;
+      const bufferContext = buffer.getContext("2d", { willReadFrequently: true });
+      bufferContext.drawImage(
+        photo, sourceX, sourceY, sourceWidth, sourceHeight,
+        0, 0, pixelWidth, pixelHeight
+      );
+      pixels = bufferContext.getImageData(0, 0, pixelWidth, pixelHeight).data;
+    }
+
+    function animatePixels(time) {
+      requestAnimationFrame(animatePixels);
+      if (!pixels || time - lastFrame < 50) return;
+      lastFrame = time;
+
+      const frame = context.createImageData(pixelWidth, pixelHeight);
+      const colors = frame.data;
+      const burst = time < sparkleUntil;
+
+      for (let y = 0; y < pixelHeight; y++) {
+        for (let x = 0; x < pixelWidth; x++) {
+          const pixel = (y * pixelWidth + x) * 4;
+          const seed = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+          const phase = (seed - Math.floor(seed)) * Math.PI * 2;
+          const pulse = 0.88 + (Math.sin(time * 0.002 + phase) + 1) * 0.08;
+          const brightness = (
+            pixels[pixel] * 0.299 +
+            pixels[pixel + 1] * 0.587 +
+            pixels[pixel + 2] * 0.114
+          ) * pulse;
+          const shade = palette[Math.min(7, Math.floor(brightness / 32))];
+          const twinkle = burst && Math.sin(time * 0.012 + phase) > 0.96;
+
+          colors[pixel] = twinkle ? 255 : shade[0];
+          colors[pixel + 1] = twinkle ? 203 : shade[1];
+          colors[pixel + 2] = twinkle ? 231 : shade[2];
+          colors[pixel + 3] = 255;
+        }
+      }
+
+      context.putImageData(frame, 0, 0);
+    }
+
+    photo.addEventListener("load", () => {
+      preparePixels();
+      nameplate.textContent = "CUTIE LOADED!";
+    });
+    photo.addEventListener("error", () => {
+      nameplate.textContent = "PHOTO NOT FOUND";
+      console.error("Could not load bestieeeeee.jpg");
+    });
+    photo.src = "bestieeeeee.jpg";
+
+    new ResizeObserver(preparePixels).observe(canvas);
+    requestAnimationFrame(animatePixels);
+
+    introButton.addEventListener("click", () => {
+      document.body.classList.add("note-open");
+      intro.remove();
+      bestiePage.removeAttribute("inert");
+      bestiePage.setAttribute("aria-hidden", "false");
+    });
+
+    sendLoveButton.addEventListener("click", () => {
+      loveHearts = Math.min(loveHearts + 1, 5);
+      powerFill.style.width = `${loveHearts * 20}%`;
+      powerTrack.setAttribute("aria-valuenow", String(loveHearts));
+
+      if (loveHearts === 5) {
+        powerStatus.textContent = "MAX LOVE! You're a 5-star bestie! ♥";
+        sendLoveButton.textContent = "BESTIE POWER: MAX!";
+        sendLoveButton.disabled = true;
+      } else {
+        powerStatus.textContent = `${loveHearts} / 5 hearts — keep sending love!`;
+      }
+    });
+
+    surpriseButton.addEventListener("click", () => {
+      secretNote.textContent = secretNotes[surpriseIndex % secretNotes.length];
+      surpriseIndex++;
+      secretNote.hidden = false;
+      surpriseButton.textContent = "ANOTHER NOTE, PLEASE ♥";
+      secretNote.animate(
+        [
+          { transform: "scale(.85) rotate(-2deg)", opacity: 0 },
+          { transform: "scale(1.05) rotate(1deg)", opacity: 1 },
+          { transform: "scale(1) rotate(0)", opacity: 1 }
+        ],
+        { duration: 450, easing: "steps(5)" }
+      );
+    });
+
+    openGiftButton.addEventListener("click", () => {
+      document.body.classList.add("entered");
+      bestiePage.setAttribute("aria-hidden", "true");
+      bestiePage.setAttribute("inert", "");
+      main.removeAttribute("inert");
+      main.setAttribute("aria-hidden", "false");
+    });
+
+    button.addEventListener("click", () => {
+      index = (index + 1) % messages.length;
+      nameplate.textContent = messages[index];
+      sparkleUntil = performance.now() + 1400;
+      nameplate.animate(
+        [
+          { transform: "rotate(-2deg) scale(.7)" },
+          { transform: "rotate(4deg) scale(1.15)" },
+          { transform: "rotate(-2deg) scale(1)" }
+        ],
+        { duration: 500, easing: "steps(5)" }
+      );
+    });
+  </script>
+</body>
+</html>
